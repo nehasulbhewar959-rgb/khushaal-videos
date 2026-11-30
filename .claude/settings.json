@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "instagram-agent-skill": {
+      "source": { "source": "github", "repo": "Jakeschincariol/instagram-agent-skill" }
+    },
+    "remocn": {
+      "source": { "source": "github", "repo": "Remocn/remocn" }
+    }
+  },
+  "enabledPlugins": {
+    "instagram-agent@instagram-agent-skill": true,
+    "remocn@remocn": true
+  }
+}
