@@ -85,6 +85,9 @@ def handle_messages(st, my_id):
         if not sender or sender == my_id or st["last_msg"].get(sender) == last["id"]:
             continue
         st["last_msg"][sender] = last["id"]
+        if last.get("message", "").strip().upper() == "DELETE":  # privacy: user asks to delete their data
+            st["users"].pop(sender, None); st["last_msg"].pop(sender, None)
+            send_dm({"id": sender}, "Done ✅ Your data has been deleted."); continue
         u = st["users"].get(sender)
         if not u or u["status"] not in ("asked", "unlocked"):
             continue
