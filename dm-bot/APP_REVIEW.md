@@ -35,3 +35,13 @@ To read our own account profile and list our own recent posts so the bot knows w
 
 ## Privacy policy URL
 https://github.com/nehasulbhewar959-rgb/khushaal-videos/blob/main/dm-bot/PRIVACY.md
+
+## Control & compliance (paste in the "Additional notes" box)
+We fully respect Meta's control over this app. Meta can review, limit, pause or revoke any permission or the whole app
+at any time, and we will immediately follow any instruction or policy change from Meta. We follow the Meta Platform Terms
+and Developer Policies, store only the minimum data needed, and delete any user's data on request (or when Meta asks).
+As the owner, I can also pause the bot instantly (by disabling the GitHub workflow) if anything ever goes wrong.
+
+This app exists only for my genuine creator business, Khushaal Archive, to reply kindly to people who comment on my own
+videos. It never sends spam, ads or unsolicited messages. I kindly request you to approve these permissions so I can
+respond to my audience properly. Thank you!
