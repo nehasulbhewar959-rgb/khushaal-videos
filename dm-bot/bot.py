@@ -92,7 +92,10 @@ def handle_messages(st, my_id):
         if not u or u["status"] not in ("asked", "unlocked"):
             continue
         prof = call("GET", sender, {"fields": "is_user_follow_business,username"})
-        if prof.get("is_user_follow_business"):
+        follows = prof.get("is_user_follow_business")
+        if follows is None:  # Meta didn't resolve it -> trust the user's "DONE" (self-confirmed follow gate)
+            follows = True
+        if follows:
             pool = [f for f in FORTUNES if f not in u["got"]] or FORTUNES
             msg = random.choice(pool)
             gifs = CFG.get("gifs", [])
@@ -103,6 +106,10 @@ def handle_messages(st, my_id):
                 u["got"].append(msg); u["status"] = "unlocked"; u["t"] = time.time()
                 print("unlocked", u.get("username"))
         else:
+            # Instagram can take a minute to report a new follow: give one grace check first
+            if not u.get("grace"):
+                u["grace"] = True; st["last_msg"].pop(sender, None); continue
+            u["grace"] = False
             send_dm({"id": sender}, CFG["not_following"])
             print("not following yet", u.get("username"))
 
