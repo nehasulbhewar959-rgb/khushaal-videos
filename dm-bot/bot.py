@@ -39,8 +39,24 @@ def load_state():
     return {"seen_comments": [], "users": {}, "last_msg": {}}
 
 
-def send_dm(recipient, text):
-    return call("POST", "me/messages", body={"recipient": recipient, "message": {"text": text}})
+SENT = {"n": 0}
+MAX_PER_RUN = CFG.get("max_dms_per_run", 15)   # ~180/hour max, well under Instagram's automated-DM limits
+
+
+def can_send():
+    return SENT["n"] < MAX_PER_RUN
+
+
+def send_dm(recipient, text, quick=None):
+    if not can_send():
+        return {}
+    msg = {"text": text}
+    if quick:  # tap-to-reply button -> user's tap reopens the 24h window instantly
+        msg["quick_replies"] = [{"content_type": "text", "title": q, "payload": q} for q in quick]
+    r = call("POST", "me/messages", body={"recipient": recipient, "message": msg})
+    SENT["n"] += 1
+    time.sleep(random.uniform(1.5, 4.0))  # human-like pacing, no bursts
+    return r
 
 
 def wants(comment_text):
@@ -50,12 +66,15 @@ def wants(comment_text):
 
 def handle_comments(st, my_id):
     media = call("GET", "me/media", {"fields": "id,timestamp", "limit": CFG.get("recent_posts", 10)}).get("data", [])
+    todo = []
     for m in media:
         comments = call("GET", f"{m['id']}/comments", {"fields": "id,text,from,timestamp", "limit": 50}).get("data", [])
-        for c in comments:
+        todo += [c for c in comments if c["id"] not in st["seen_comments"]]
+    todo.sort(key=lambda c: c.get("timestamp", ""))  # oldest first, so none expire past Instagram's 7-day reply window
+    for c in todo:
+            if not can_send():
+                print("DM cap reached this run - rest will be sent in 5 minutes"); break
             cid = c["id"]
-            if cid in st["seen_comments"]:
-                continue
             st["seen_comments"].append(cid)
             frm = c.get("from", {})
             uid = frm.get("id")
@@ -64,7 +83,7 @@ def handle_comments(st, my_id):
             u = st["users"].setdefault(uid, {"username": frm.get("username", ""), "got": [], "status": "new"})
             if u["status"] in ("asked", "unlocked") and time.time() - u.get("t", 0) < 3600:
                 continue  # don't spam someone who commented twice
-            r = send_dm({"comment_id": cid}, CFG["ask_follow"])
+            r = send_dm({"comment_id": cid}, CFG["ask_follow"], quick=["DONE ✅"])
             if r:
                 u["status"], u["t"] = "asked", time.time()
                 print("asked", u["username"])
@@ -77,6 +96,8 @@ def handle_messages(st, my_id):
     convs = call("GET", "me/conversations", {"platform": "instagram",
                  "fields": "participants,messages.limit(1){id,message,from,created_time}"}).get("data", [])
     for cv in convs:
+        if not can_send():
+            break  # rest handled next run (still inside the 24h window)
         msgs = cv.get("messages", {}).get("data", [])
         if not msgs:
             continue
@@ -84,34 +105,48 @@ def handle_messages(st, my_id):
         sender = last.get("from", {}).get("id")
         if not sender or sender == my_id or st["last_msg"].get(sender) == last["id"]:
             continue
-        st["last_msg"][sender] = last["id"]
         if last.get("message", "").strip().upper() == "DELETE":  # privacy: user asks to delete their data
             st["users"].pop(sender, None); st["last_msg"].pop(sender, None)
             send_dm({"id": sender}, "Done ✅ Your data has been deleted."); continue
         u = st["users"].get(sender)
         if not u or u["status"] not in ("asked", "unlocked"):
             continue
+        st["last_msg"][sender] = last["id"]
         prof = call("GET", sender, {"fields": "is_user_follow_business,username"})
         follows = prof.get("is_user_follow_business")
         if follows is None:  # Meta didn't resolve it -> trust the user's "DONE" (self-confirmed follow gate)
             follows = True
         if follows:
-            pool = [f for f in FORTUNES if f not in u["got"]] or FORTUNES
-            msg = random.choice(pool)
-            gifs = CFG.get("gifs", [])
-            if gifs:  # cute animated sticker first
-                call("POST", "me/messages", body={"recipient": {"id": sender},
-                     "message": {"attachment": {"type": "image", "payload": {"url": random.choice(gifs)}}}})
-            if send_dm({"id": sender}, CFG["unlock_prefix"] + msg):
-                u["got"].append(msg); u["status"] = "unlocked"; u["t"] = time.time()
-                print("unlocked", u.get("username"))
+            unlock(st, sender, u)
         else:
-            # Instagram can take a minute to report a new follow: give one grace check first
-            if not u.get("grace"):
-                u["grace"] = True; st["last_msg"].pop(sender, None); continue
-            u["grace"] = False
-            send_dm({"id": sender}, CFG["not_following"])
+            # Instagram can take a few minutes to report a new follow -> re-check automatically
+            u["recheck"] = {"until": time.time() + 15 * 60}
+            send_dm({"id": sender}, CFG["not_following"], quick=["DONE ✅"])
             print("not following yet", u.get("username"))
+
+
+def unlock(st, sender, u):
+    pool = [f for f in FORTUNES if f not in u["got"]] or FORTUNES
+    msg = random.choice(pool)
+    gifs = CFG.get("gifs", [])
+    if gifs:
+        call("POST", "me/messages", body={"recipient": {"id": sender},
+             "message": {"attachment": {"type": "image", "payload": {"url": random.choice(gifs)}}}})
+    if send_dm({"id": sender}, CFG["unlock_prefix"] + msg):
+        u["got"].append(msg); u["status"] = "unlocked"; u["t"] = time.time(); u.pop("recheck", None)
+        print("unlocked", u.get("username"))
+
+
+def handle_rechecks(st):
+    """People who said DONE before Instagram registered their follow: re-check for 15 min (inside the 24h window)."""
+    for uid, u in st["users"].items():
+        rc = u.get("recheck")
+        if not rc or not can_send():
+            continue
+        if time.time() > rc["until"]:
+            u.pop("recheck", None); continue
+        if call("GET", uid, {"fields": "is_user_follow_business"}).get("is_user_follow_business"):
+            unlock(st, uid, u)
 
 
 def main():
@@ -122,8 +157,10 @@ def main():
     my_id = me.get("user_id") or me.get("id")
     if not my_id:
         print("Token invalid or expired."); sys.exit(1)
-    handle_comments(st, my_id)
+    # people already waiting get served first, new commenters use the remaining budget
     handle_messages(st, my_id)
+    handle_rechecks(st)
+    handle_comments(st, my_id)
     STATE.write_text(json.dumps(st, indent=1))
 
 
