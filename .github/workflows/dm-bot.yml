@@ -1,0 +1,39 @@
+name: Fortune DM bot
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # every 5 minutes (free & unlimited on public repos)
+    - cron: "0 3 * * 1"     # weekly token refresh
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: dm-bot
+jobs:
+  run:
+    if: github.event.schedule != '0 3 * * 1'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: dm-bot
+      - name: Run bot
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 dm-bot/bot.py
+      - name: Save state
+        run: |
+          git config user.name "dm-bot"; git config user.email "dm-bot@users.noreply.github.com"
+          git add dm-bot/state.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "dm-bot state" && git push)
+  refresh-token:
+    # Instagram tokens last 60 days: refresh weekly (needs a GH_PAT secret with repo "secrets" write access)
+    if: github.event.schedule == '0 3 * * 1'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refresh IG token
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          [ -z "$GH_TOKEN" ] && exit 0
+          NEW=$(curl -s "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=$IG_TOKEN" | python3 -c "import sys,json;print(json.load(sys.stdin).get('access_token',''))")
+          [ -n "$NEW" ] && gh secret set IG_TOKEN --body "$NEW" --repo "$GITHUB_REPOSITORY"
