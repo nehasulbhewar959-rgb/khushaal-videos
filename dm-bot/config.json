@@ -1,8 +1,21 @@
 {
-  "keywords": ["*"],
-  "recent_posts": 25,
-  "ask_follow": "Hey 💛 thanks for commenting! Your lucky message is waiting 🍀\n\n1. Follow @khushaal.archive_\n2. Reply DONE here\n\n…and it unlocks instantly ✨",
-  "not_following": "Almost there 🙈 I can't see your follow yet. Follow @khushaal.archive_ and reply DONE again to unlock your message 🍀",
-  "unlock_prefix": "🥠 Your fortune cookie is open:\n\n",
-  "public_reply": ["Check your DMs 💌", "Sent you something 🍀", "Your message is in your DMs ✨", "Look in your inbox 💛"]
+ "keywords": [
+  "*"
+ ],
+ "recent_posts": 25,
+ "ask_follow": "Hey 💛 thanks for commenting! Your lucky message is waiting 🍀\n\n1. Follow @khushaal.archive_\n2. Reply DONE here\n\n…and it unlocks instantly ✨",
+ "not_following": "Almost there 🙈 I can't see your follow yet. Follow @khushaal.archive_ and reply DONE again to unlock your message 🍀",
+ "unlock_prefix": "🥠 Your fortune cookie is open:\n\n",
+ "public_reply": [
+  "Check your DMs 💌",
+  "Sent you something 🍀",
+  "Your message is in your DMs ✨",
+  "Look in your inbox 💛"
+ ],
+ "gifs": [
+  "https://raw.githubusercontent.com/nehasulbhewar959-rgb/khushaal-videos/main/dm-bot/gifs/cookie.gif",
+  "https://raw.githubusercontent.com/nehasulbhewar959-rgb/khushaal-videos/main/dm-bot/gifs/hearts.gif",
+  "https://raw.githubusercontent.com/nehasulbhewar959-rgb/khushaal-videos/main/dm-bot/gifs/clover.gif",
+  "https://raw.githubusercontent.com/nehasulbhewar959-rgb/khushaal-videos/main/dm-bot/gifs/star.gif"
+ ]
 }

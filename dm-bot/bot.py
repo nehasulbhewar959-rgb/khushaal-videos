@@ -95,6 +95,10 @@ def handle_messages(st, my_id):
         if prof.get("is_user_follow_business"):
             pool = [f for f in FORTUNES if f not in u["got"]] or FORTUNES
             msg = random.choice(pool)
+            gifs = CFG.get("gifs", [])
+            if gifs:  # cute animated sticker first
+                call("POST", "me/messages", body={"recipient": {"id": sender},
+                     "message": {"attachment": {"type": "image", "payload": {"url": random.choice(gifs)}}}})
             if send_dm({"id": sender}, CFG["unlock_prefix"] + msg):
                 u["got"].append(msg); u["status"] = "unlocked"; u["t"] = time.time()
                 print("unlocked", u.get("username"))
