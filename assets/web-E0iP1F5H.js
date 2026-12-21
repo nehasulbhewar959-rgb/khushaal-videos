@@ -1,1 +1,0 @@
-import{a as e}from"./index-BsCo7RPC.js";var t=class extends e{async show(e){}async hide(e){}};export{t as SplashScreenWeb};
