@@ -485,13 +485,16 @@ def render(key, out, preview=None):
         for li, ln in enumerate(lines):
             nxt = lines[li+1]['t0']-.05 if li+1 < len(lines) else D
             if ln['t0']-.05 <= t < nxt: caption(cr, ln, t, nxt)
-        if t > lines[-1]['t0']+.6:
-            a = eout((t-lines[-1]['t0']-.6)/.3)
-            cr.select_font_face("Montserrat", 0, 1); cr.set_font_size(26); txt = "SAVE THIS"
-            tw = sum(cr.text_extents(c)[4] for c in txt)+4*8; w_, h_ = tw+100, 64; x0, y0 = 540-w_/2, 1620
+        for pi, (txt, ts) in enumerate((("SAVE THIS", lines[-2]['t0']+.6), ("FOLLOW  +", lines[-1]['t0']+.4))):
+            if t <= ts: continue
+            a = eout((t-ts)/.3); pop = 1+.25*(1-eout((t-ts)/.25))
+            cr.select_font_face("Montserrat", 0, 1); cr.set_font_size(26*pop)
+            tw = sum(cr.text_extents(c)[4] for c in txt)+4*(len(txt)-1); w_, h_ = tw+100, 64*pop; x0, y0 = 540-w_/2, 1590+pi*88-(h_-64)/2
             cr.new_sub_path(); r = h_/2; cr.arc(x0+w_-r, y0+r, r, -math.pi/2, math.pi/2); cr.arc(x0+r, y0+r, r, math.pi/2, 1.5*math.pi); cr.close_path()
-            cr.set_source_rgba(*GOLD, a); cr.set_line_width(3); cr.stroke(); xx_ = 540-tw/2
-            for c in txt: cr.move_to(xx_, y0+42); cr.show_text(c); xx_ += cr.text_extents(c)[4]+4
+            if pi == 1: cr.set_source_rgba(*GOLD, .9*a); cr.fill_preserve(); cr.set_source_rgba(.08, .04, .02, a)
+            else: cr.set_source_rgba(*GOLD, a); cr.set_line_width(3); cr.stroke(); cr.set_source_rgba(*GOLD, a)
+            cr.new_path(); xx_ = 540-tw/2
+            for c in txt: cr.move_to(xx_, y0+h_/2+9*pop); cr.show_text(c); xx_ += cr.text_extents(c)[4]+4
         cs.flush(); arr = np.ndarray((H, W, 4), np.uint8, cs.get_data())
         img = (img.astype(np.float32)*vig).astype(np.uint8)
         m = arr[..., 3:4].astype(np.float32)/255
@@ -536,5 +539,6 @@ if __name__ == '__main__':
     else:
         o = '/home/claude/work/out'
         _, lines, scenes, D = render(key, f'{o}/m2{key}_v.mp4')
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{o}/m2{key}_v.mp4', '-i', f'{o}/m{key}_a.wav', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', '-c:a', 'aac', '-b:a', '192k', '-shortest', f'{o}/mg2_{key}.mp4'])
+        audio(key, lines, scenes, D, f'{o}/m2{key}_a.wav')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{o}/m2{key}_v.mp4', '-i', f'{o}/m2{key}_a.wav', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', '-c:a', 'aac', '-b:a', '192k', '-shortest', f'{o}/mg2_{key}.mp4'])
         print(D)
