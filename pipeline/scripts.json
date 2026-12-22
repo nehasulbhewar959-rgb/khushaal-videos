@@ -735,5 +735,153 @@
   "label": "",
   "seed": 7,
   "impact_word": 0
+ },
+ "moon": {
+  "label": "christmas eve supermoon",
+  "seed": 7,
+  "impact_word": "1996",
+  "lines": [
+   [
+    "Have you ever seen the moon this close?",
+    "Have you ever seen the moon this close?",
+    [
+     "moon",
+     "close"
+    ],
+    "i0",
+    "",
+    "art:moon:ring"
+   ],
+   [
+    "On Christmas Eve, the last full moon of 2026 rises.",
+    "On Christmas Eve, the last full moon of 2026 rises.",
+    [
+     "Christmas",
+     "last"
+    ],
+    "i1",
+    "",
+    "art:sea"
+   ],
+   [
+    "And it's the closest full moon to Earth since 2018.",
+    "And it's the closest full moon to Earth since 2018.",
+    [
+     "closest",
+     "2018"
+    ],
+    "i2",
+    "",
+    "type:SINCE 2018:g"
+   ],
+   [
+    "The last time a full moon fell on December 24th was 1996.",
+    "The last time a full moon fell on December 24th was 1996.",
+    [
+     "1996"
+    ],
+    "i3",
+    "",
+    "type:1996"
+   ],
+   [
+    "And the next one won't come until 2045.",
+    "And the next one won't come until 2045.",
+    [
+     "2045"
+    ],
+    "i4",
+    "",
+    "type:2045:g"
+   ],
+   [
+    "Every full moon is a harvest. It shows you what you've grown this year.",
+    "Every full moon is a harvest. It shows you what you've grown this year.",
+    [
+     "harvest",
+     "grown"
+    ],
+    "i5",
+    "",
+    "art:harvest"
+   ],
+   [
+    "And this one is the biggest. So it shows you the most.",
+    "And this one is the biggest. So it shows you the most.",
+    [
+     "biggest",
+     "most"
+    ],
+    "i6",
+    "",
+    "art:gaze:ring"
+   ],
+   [
+    "Tonight, write two lines on a piece of paper.",
+    "Tonight... write two lines on a piece of paper.",
+    [
+     "two",
+     "paper"
+    ],
+    "i7",
+    "",
+    "art:write"
+   ],
+   [
+    "One thing you're letting go of. One thing you're calling in.",
+    "One thing you're letting go of. One thing you're calling in.",
+    [
+     "letting",
+     "calling"
+    ],
+    "i8",
+    "",
+    "art:candle"
+   ],
+   [
+    "Leave it under the moonlight until morning.",
+    "Leave it under the moonlight until morning.",
+    [
+     "moonlight",
+     "morning"
+    ],
+    "i9",
+    "",
+    "art:window"
+   ],
+   [
+    "The moon moves entire oceans. Imagine what it can do for one wish.",
+    "The moon moves entire oceans. Imagine what it can do for one wish.",
+    [
+     "oceans",
+     "wish"
+    ],
+    "i10",
+    "",
+    "art:ocean:waves"
+   ],
+   [
+    "Save this, and send it to someone who needs a sign tonight.",
+    "Save this ... and send it to someone who needs a sign tonight.",
+    [
+     "save",
+     "sign"
+    ],
+    "i11",
+    "",
+    "save"
+   ],
+   [
+    "Follow for more hidden signs like this, and tell me in the comments, what will you write?",
+    "Follow for more hidden signs like this ... and tell me in the comments, what will you write?",
+    [
+     "follow",
+     "comments"
+    ],
+    "i12",
+    "",
+    "save"
+   ]
+  ]
  }
 }
