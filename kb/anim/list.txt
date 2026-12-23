@@ -1,0 +1,163 @@
+1f602 joy
+1f923 rofl
+1f62d loudly-crying
+1f60d heart-eyes
+1f970 heart-face 3-hearts
+1f618 kissing-heart
+1f60a blush
+1f605 grin-sweat
+1f606 laughing
+1f601 grinning
+1f603 smile-with-big-eyes
+1f604 grin
+1f600 smile
+1f609 wink
+1f60e sunglasses-face
+1f929 star-struck
+1f973 partying-face
+1f60f smirk
+1f612 unamused
+1f644 rolling-eyes
+1f62c grimacing
+1f910 zipper-face
+1f914 thinking-face
+1f928 raised-eyebrow
+1f610 neutral-face
+1f611 expressionless
+1f636 mouth-none
+1f642 slightly-happy
+1f643 upside-down-face
+1f607 halo innocent
+1f972 happy-cry
+1f622 cry
+1f625 concerned
+1f62a sleepy
+1f634 sleep
+1f924 drool
+1f971 yawn
+1f62b distraught
+1f629 weary
+1f97a pleading
+1f633 flushed
+1f631 screaming
+1f628 scared
+1f630 anxious-with-sweat
+1f613 sweat downcast
+1f917 hug-face
+1fae3 peeking
+1fae1 salute
+1fae0 melting
+1f92d smiling-eyes-with-hand-over-mouth chuckling
+1f92b shushing-face
+1f925 liar
+1f620 angry
+1f621 rage
+1f92c cursing
+1f624 triumph
+1f92f mind-blown exploding-head
+1f635 x-eyes
+1f974 woozy
+1f922 sick nauseated
+1f92e vomit
+1f927 sneeze
+1f637 mask
+1f912 thermometer-face
+1f915 bandage-face
+1f911 money-face
+1f920 cowboy
+1f608 imp-smile
+1f47f imp-frown
+1f480 skull
+1f4a9 poop
+1f921 clown
+1f47b ghost
+1f47d alien
+1f916 robot
+1f648 see-no-evil-monkey
+1f649 hear-no-evil-monkey
+1f64a speak-no-evil-monkey
+1f60b yum
+1f61b stuck-out-tongue
+1f61c winky-tongue
+1f92a zany-face
+1f61d squinting-tongue
+1f913 nerd-face
+1f9d0 monocle
+1f60c relieved
+1f614 pensive
+1f615 slightly-frowning
+1f61f worried
+1f641 frown
+1f62e mouth-open
+1f632 astonished
+1f979 holding-back-tears
+1fae2 hand-over-mouth
+1fae4 diagonal-mouth
+1fae5 dotted-line-face invisible
+1fae8 shaking-face
+2764_fe0f red-heart
+1f9e1 orange-heart
+1f49b yellow-heart
+1f49a green-heart
+1f499 blue-heart
+1f49c purple-heart
+1f5a4 black-heart
+1f90d white-heart
+1f494 broken-heart
+1f495 two-hearts
+1f49e revolving-hearts
+1f493 beating-heart
+1f497 heart-grow
+1f496 sparkling-heart
+1f498 cupid
+1f49d gift-heart
+1f48b kiss
+1f4af 100 one-hundred hundred points
+1f525 fire burn lit
+2728 sparkles
+1f389 party-popper
+1f38a confetti-ball
+1f388 balloon
+1f381 wrapped-gift
+1f382 birthday-cake
+1f44d thumbs-up +1
+1f44e thumbs-down
+1f44f clap
+1f64c raising-hands hooray
+1f64f folded-hands please pray hope wish thank-you high-five
+1f91d handshake
+1f44b wave
+1f918 metal horns
+1f44c ok
+270c_fe0f victory v peace-hand
+1f91e crossed-fingers
+1f91f love-you-gesture
+1f919 call-me-hand
+1f4aa muscle flex bicep strong
+1faf6 heart-hands
+1faf0 hand-with-index-finger-and-thumb-crossed snap finger-heart
+1f440 eyes
+1f3c6 trophy
+1f947 gold-medal 1st-place-medal
+1f680 rocket
+2b50 star
+1f31f glowing-star
+1f308 rainbow
+26a1 electricity zap lightning
+2615 hot-beverage
+1f37f popcorn
+1f355 pizza
+1f981 lion-face
+1f984 unicorn
+1f98a fox-face
+1f427 penguin
+1f98b butterfly
+1f338 cherry-blossom
+1f339 rose
+1f340 luck four-leaf-clover
+1f4b8 money-with-wings
+1f6a8 police-car-light
+1f3b6 musical-notes
+1f4a5 collision
+1f62f surprised hushed
+1f616 scrunched-mouth confounded zigzag-mouth
