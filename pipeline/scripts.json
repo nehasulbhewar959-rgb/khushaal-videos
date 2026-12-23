@@ -883,5 +883,473 @@
     "save"
    ]
   ]
+ },
+ "moonB": {
+  "label": "christmas eve supermoon",
+  "seed": 7,
+  "impact_word": "1996",
+  "lines": [
+   [
+    "Have you ever seen the moon this close?",
+    "Have you ever seen the moon this close?",
+    [
+     "moon",
+     "close"
+    ],
+    "i0",
+    "",
+    "art:moonB:ring"
+   ],
+   [
+    "On Christmas Eve, the last full moon of 2026 rises.",
+    "On Christmas Eve, the last full moon of 2026 rises.",
+    [
+     "Christmas",
+     "last"
+    ],
+    "i1",
+    "",
+    "art:seaB"
+   ],
+   [
+    "And it's the closest full moon to Earth since 2018.",
+    "And it's the closest full moon to Earth since 2018.",
+    [
+     "closest",
+     "2018"
+    ],
+    "i2",
+    "",
+    "type:SINCE 2018:g"
+   ],
+   [
+    "The last time a full moon fell on December 24th was 1996.",
+    "The last time a full moon fell on December 24th was 1996.",
+    [
+     "1996"
+    ],
+    "i3",
+    "",
+    "type:1996"
+   ],
+   [
+    "And the next one won't come until 2045.",
+    "And the next one won't come until 2045.",
+    [
+     "2045"
+    ],
+    "i4",
+    "",
+    "type:2045:g"
+   ],
+   [
+    "Every full moon is a harvest. It shows you what you've grown this year.",
+    "Every full moon is a harvest. It shows you what you've grown this year.",
+    [
+     "harvest",
+     "grown"
+    ],
+    "i5",
+    "",
+    "art:harvestB"
+   ],
+   [
+    "And this one is the biggest. So it shows you the most.",
+    "And this one is the biggest. So it shows you the most.",
+    [
+     "biggest",
+     "most"
+    ],
+    "i6",
+    "",
+    "art:gazeB:ring"
+   ],
+   [
+    "Tonight, write two lines on a piece of paper.",
+    "Tonight... write two lines on a piece of paper.",
+    [
+     "two",
+     "paper"
+    ],
+    "i7",
+    "",
+    "art:writeB"
+   ],
+   [
+    "One thing you're letting go of. One thing you're calling in.",
+    "One thing you're letting go of. One thing you're calling in.",
+    [
+     "letting",
+     "calling"
+    ],
+    "i8",
+    "",
+    "art:candleB"
+   ],
+   [
+    "Leave it under the moonlight until morning.",
+    "Leave it under the moonlight until morning.",
+    [
+     "moonlight",
+     "morning"
+    ],
+    "i9",
+    "",
+    "art:windowB"
+   ],
+   [
+    "The moon moves entire oceans. Imagine what it can do for one wish.",
+    "The moon moves entire oceans. Imagine what it can do for one wish.",
+    [
+     "oceans",
+     "wish"
+    ],
+    "i10",
+    "",
+    "art:oceanB:waves"
+   ],
+   [
+    "Save this, and send it to someone who needs a sign tonight.",
+    "Save this ... and send it to someone who needs a sign tonight.",
+    [
+     "save",
+     "sign"
+    ],
+    "i11",
+    "",
+    "save"
+   ],
+   [
+    "Follow for more hidden signs like this, and tell me in the comments, what will you write?",
+    "Follow for more hidden signs like this ... and tell me in the comments, what will you write?",
+    [
+     "follow",
+     "comments"
+    ],
+    "i12",
+    "",
+    "save"
+   ]
+  ]
+ },
+ "moon2": {
+  "label": "full moon significance",
+  "seed": 9,
+  "impact_word": "LET GO",
+  "lines": [
+   [
+    "Have you ever felt restless right before a full moon?",
+    "Have you ever felt restless right before a full moon?",
+    [
+     "restless",
+     "full moon"
+    ],
+    "i0",
+    "",
+    "art:moon:ring"
+   ],
+   [
+    "That's not random. The moon pulls entire oceans, every single day.",
+    "That's not random. The moon pulls entire oceans, every single day.",
+    [
+     "oceans"
+    ],
+    "i1",
+    "",
+    "art:ocean:waves"
+   ],
+   [
+    "And your body is about sixty percent water.",
+    "And your body is about sixty percent water.",
+    [
+     "sixty",
+     "water"
+    ],
+    "i2",
+    "",
+    "type:60%:g"
+   ],
+   [
+    "Many believe it pulls on you too. Your emotions. Your sleep. Your energy.",
+    "Many believe it pulls on you too. Your emotions. Your sleep. Your energy.",
+    [
+     "emotions",
+     "sleep",
+     "energy"
+    ],
+    "i3",
+    "",
+    "art:gaze:ring"
+   ],
+   [
+    "And this Christmas Eve, the full moon comes closer than it has in years.",
+    "And this Christmas Eve, the full moon comes closer than it has in years.",
+    [
+     "closer"
+    ],
+    "i4",
+    "",
+    "art:sea"
+   ],
+   [
+    "A full moon is a moment of completion. Whatever you started, comes to light.",
+    "A full moon is a moment of completion. Whatever you started, comes to light.",
+    [
+     "completion",
+     "light"
+    ],
+    "i5",
+    "",
+    "art:harvest"
+   ],
+   [
+    "That's why it's the most powerful time to let go of what's weighing you down.",
+    "That's why it's the most powerful time to let go of what's weighing you down.",
+    [
+     "powerful",
+     "let go"
+    ],
+    "i6",
+    "",
+    "art:candle"
+   ],
+   [
+    "Old habits. Old fears. People who drain your energy.",
+    "Old habits. Old fears. People who drain your energy.",
+    [
+     "habits",
+     "fears",
+     "drain"
+    ],
+    "i7",
+    "",
+    "type:LET GO:g"
+   ],
+   [
+    "And when you let go, you make space for something new to enter your life.",
+    "And when you let go, you make space for something new to enter your life.",
+    [
+     "space",
+     "new"
+    ],
+    "i8",
+    "",
+    "art:window"
+   ],
+   [
+    "Tonight, write one thing you're releasing, and one thing you're calling in.",
+    "Tonight, write one thing you're releasing ... and one thing you're calling in.",
+    [
+     "releasing",
+     "calling"
+    ],
+    "i9",
+    "",
+    "art:write"
+   ],
+   [
+    "Leave it under the moonlight, and read it again in the morning.",
+    "Leave it under the moonlight ... and read it again in the morning.",
+    [
+     "moonlight",
+     "morning"
+    ],
+    "i10",
+    "",
+    "art:gazeB:ring"
+   ],
+   [
+    "Watch how much lighter you feel in the days that follow.",
+    "Watch how much lighter you feel in the days that follow.",
+    [
+     "lighter"
+    ],
+    "i11",
+    "",
+    "type:LIGHTER"
+   ],
+   [
+    "Save this, and send it to someone who needs a fresh start.",
+    "Save this ... and send it to someone who needs a fresh start.",
+    [
+     "save",
+     "fresh"
+    ],
+    "i12",
+    "",
+    "save"
+   ],
+   [
+    "Follow for more hidden signs like this, and tell me in the comments, what are you letting go of?",
+    "Follow for more hidden signs like this ... and tell me in the comments, what are you letting go of?",
+    [
+     "follow",
+     "comments"
+    ],
+    "i13",
+    "",
+    "save"
+   ]
+  ]
+ },
+ "oneone": {
+  "label": "1/1/11 significance",
+  "seed": 11,
+  "impact_word": "1/1/11",
+  "lines": [
+   [
+    "Have you ever noticed how some days feel like a door opening?",
+    "Have you ever noticed how some days feel like a door opening?",
+    [
+     "door",
+     "opening"
+    ],
+    "i0",
+    "",
+    "art:door:ring"
+   ],
+   [
+    "January 1st, 2027 is one of those days. One, one, eleven.",
+    "January 1st, 2027 is one of those days. One, one, eleven.",
+    [
+     "one",
+     "eleven"
+    ],
+    "i1",
+    "",
+    "type:1/1/11:g"
+   ],
+   [
+    "In numerology, 1 is the number of new beginnings. The spark that starts everything.",
+    "In numerology, 1 is the number of new beginnings. The spark that starts everything.",
+    [
+     "beginnings",
+     "spark"
+    ],
+    "i2",
+    "",
+    "art:spark"
+   ],
+   [
+    "And 11 is a master number. The number of awakening and intuition.",
+    "And 11 is a master number. The number of awakening and intuition.",
+    [
+     "master",
+     "awakening"
+    ],
+    "i3",
+    "",
+    "type:11"
+   ],
+   [
+    "When they line up on the first morning of the year, the energy you carry sets the tone for everything after.",
+    "When they line up on the first morning of the year, the energy you carry sets the tone for everything after.",
+    [
+     "energy",
+     "tone"
+    ],
+    "i4",
+    "",
+    "art:sunrise:ring"
+   ],
+   [
+    "Whatever you focus on first, grows.",
+    "Whatever you focus on first, grows.",
+    [
+     "focus",
+     "grows"
+    ],
+    "i5",
+    "",
+    "art:sapling"
+   ],
+   [
+    "So don't start the year by scrolling, or rushing, or worrying.",
+    "So don't start the year by scrolling, or rushing, or worrying.",
+    [
+     "scrolling",
+     "worrying"
+    ],
+    "i6",
+    "",
+    "art:phone"
+   ],
+   [
+    "Start it with intention.",
+    "Start it with intention.",
+    [
+     "intention"
+    ],
+    "i7",
+    "",
+    "type:INTENTION:g"
+   ],
+   [
+    "Before you touch your phone, write one goal, as if it's already done.",
+    "Before you touch your phone, write one goal, as if it's already done.",
+    [
+     "goal",
+     "done"
+    ],
+    "i8",
+    "",
+    "art:journal"
+   ],
+   [
+    "Then close your eyes, and feel how your life looks when it's true.",
+    "Then close your eyes ... and feel how your life looks when it's true.",
+    [
+     "feel",
+     "true"
+    ],
+    "i9",
+    "",
+    "art:eye"
+   ],
+   [
+    "That feeling is a signal. And the year starts listening to it.",
+    "That feeling is a signal. And the year starts listening to it.",
+    [
+     "signal",
+     "listening"
+    ],
+    "i10",
+    "",
+    "art:hands:waves"
+   ],
+   [
+    "One single morning. One quiet minute. A whole new cycle.",
+    "One single morning. One quiet minute. A whole new cycle.",
+    [
+     "morning",
+     "cycle"
+    ],
+    "i11",
+    "",
+    "art:door2:ring"
+   ],
+   [
+    "Save this for January 1st, and send it to someone who's ready for a new start.",
+    "Save this for January 1st ... and send it to someone who's ready for a new start.",
+    [
+     "save",
+     "new start"
+    ],
+    "i12",
+    "",
+    "save"
+   ],
+   [
+    "Follow for more hidden signs like this, and tell me in the comments, what will you write first?",
+    "Follow for more hidden signs like this ... and tell me in the comments, what will you write first?",
+    [
+     "follow",
+     "comments"
+    ],
+    "i13",
+    "",
+    "save"
+   ]
+  ]
  }
 }
