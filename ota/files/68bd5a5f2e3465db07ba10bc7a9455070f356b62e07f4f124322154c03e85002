@@ -1,1 +1,0 @@
-import{ct as e}from"./index-Cm86z_-s.js";var t=class extends e{async show(e){}async hide(e){}};export{t as SplashScreenWeb};
