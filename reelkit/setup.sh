@@ -2,7 +2,7 @@
 # one-time setup in a new chat:  bash setup.sh [target folder, default /home/claude/work]
 set -e
 K="$(cd "$(dirname "$0")" && pwd)"; ROOT="${1:-/home/claude/work}"; mkdir -p "$ROOT"/{out,aud,draw/ss,rit} ~/.fonts
-cp -r "$K"/{v8,v9,starter,draw,rit,geo,tools} "$K"/*.py "$K"/voice_ref.wav "$ROOT"/
+cp -r "$K"/{v8,v9,starter,draw,rit,geo,tools} "$K"/*.py "$K"/*.md "$K"/voice_ref.wav "$ROOT"/
 gunzip -kf "$ROOT"/geo/ne_10m_land.geojson.gz
 [ "$ROOT" = /home/claude/work ] || grep -rl /home/claude/work "$ROOT" --include=*.py --include=*.sh | xargs sed -i "s#/home/claude/work#$ROOT#g"
 cp -n "$K"/fonts/*.ttf ~/.fonts/ 2>/dev/null || true; fc-cache -f || true
