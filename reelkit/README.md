@@ -1,0 +1,7 @@
+# Reel kit
+Everything used to make the drawn, narrated reels: voice, drawings, 3D camera, transitions, captions, music, export.
+
+    git clone --depth 1 --filter=blob:none --sparse https://github.com/nehasulbhewar959-rgb/khushaal-videos.git && cd khushaal-videos && git sparse-checkout set reelkit
+    bash reelkit/setup.sh && cd /home/claude/work && python3 models.py
+
+Then read GUIDE.md. Fonts are from Google Fonts (open licences), maps from Natural Earth (public domain).
